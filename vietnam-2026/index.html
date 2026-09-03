@@ -45,8 +45,7 @@
       #s8 { z-index: 8; opacity: 0; }
       #s9 { z-index: 9; opacity: 0; }
       #s10 { z-index: 10; opacity: 0; }
-      #s11 { z-index: 11; opacity: 0; }
-      #s-end { z-index: 12; opacity: 0; }
+      #s-end { z-index: 11; opacity: 0; }
 
       .end-bg {
         position: absolute;
@@ -110,8 +109,8 @@
         font-weight: 900;
         color: #fff;
         letter-spacing: 12px;
-        direction: rtl;
         display: flex;
+        direction: ltr;
         gap: 8px;
         z-index: 5;
       }
@@ -125,11 +124,10 @@
 
       .end-subtitle {
         font-family: "Inter", sans-serif;
-        font-size: 36px;
+        font-size: 40px;
         font-weight: 300;
         color: rgba(255,220,180,0.9);
-        letter-spacing: 20px;
-        text-transform: uppercase;
+        letter-spacing: 12px;
         direction: rtl;
         z-index: 5;
         margin-top: 30px;
@@ -174,46 +172,44 @@
       id="root"
       data-composition-id="main"
       data-start="0"
-      data-duration="41"
+      data-duration="38"
       data-width="1920"
       data-height="1080"
     >
-      <div id="s1" class="scene">
+      <div id="s1" class="scene" data-layout-allow-overflow>
         <img src="assets/photo-01.jpg" alt="" />
       </div>
-      <div id="s2" class="scene">
+      <div id="s2" class="scene" data-layout-allow-overflow>
         <img src="assets/photo-02.jpg" alt="" />
       </div>
-      <div id="s3" class="scene">
+      <div id="s3" class="scene" data-layout-allow-overflow>
         <img src="assets/photo-03.jpg" alt="" />
       </div>
-      <div id="s4" class="scene">
+      <div id="s4" class="scene" data-layout-allow-overflow>
         <img src="assets/photo-04.jpg" alt="" />
       </div>
-      <div id="s5" class="scene">
+      <div id="s5" class="scene" data-layout-allow-overflow>
         <img src="assets/photo-05.jpg" alt="" />
       </div>
-      <div id="s6" class="scene">
+      <div id="s6" class="scene" data-layout-allow-overflow>
         <img src="assets/photo-06.jpg" alt="" />
       </div>
-      <div id="s7" class="scene">
+      <div id="s7" class="scene" data-layout-allow-overflow>
         <img src="assets/photo-07.jpg" alt="" />
       </div>
-      <div id="s8" class="scene">
-        <img src="assets/photo-08.jpg" alt="" />
-      </div>
-      <div id="s9" class="scene">
+      <!-- Photo 8 (spa) removed -->
+      <div id="s8" class="scene" data-layout-allow-overflow>
         <img src="assets/photo-09.jpg" alt="" />
       </div>
-      <div id="s10" class="scene">
+      <div id="s9" class="scene" data-layout-allow-overflow>
         <img src="assets/photo-10.jpg" alt="" />
       </div>
-      <div id="s11" class="scene">
+      <div id="s10" class="scene" data-layout-allow-overflow>
         <img src="assets/photo-11.jpg" alt="" />
       </div>
 
       <!-- End screen -->
-      <div id="s-end" class="scene">
+      <div id="s-end" class="scene" data-layout-allow-overflow>
         <div class="end-bg">
           <img src="assets/photo-end.jpg" alt="" />
         </div>
@@ -237,20 +233,20 @@
         <div id="end-line-bottom" class="end-line-bottom"></div>
         <div class="end-content">
           <div id="end-title" class="end-title">
-            <span class="char" id="c1">ו</span><span class="char" id="c2">י</span><span class="char" id="c3">א</span><span class="char" id="c4">ט</span><span class="char" id="c5">נ</span><span class="char" id="c6">א</span><span class="char" id="c7">ם</span><span class="char" id="c8" style="margin-right:30px"> </span><span class="char" id="c9">2</span><span class="char" id="c10">0</span><span class="char" id="c11">2</span><span class="char" id="c12">6</span>
+            <span class="char" id="c1">2</span><span class="char" id="c2">0</span><span class="char" id="c3">2</span><span class="char" id="c4">6</span><span class="char" id="c5" style="margin-left:30px"> </span><span class="char" id="c6">ם</span><span class="char" id="c7">א</span><span class="char" id="c8">נ</span><span class="char" id="c9">ט</span><span class="char" id="c10">א</span><span class="char" id="c11">י</span><span class="char" id="c12">ו</span>
           </div>
-          <div id="end-subtitle" class="end-subtitle">חופשה משפחתית</div>
+          <div id="end-subtitle" class="end-subtitle">משפחות אופיר-אנצ'ל</div>
         </div>
       </div>
 
       <!-- Background music -->
-      <audio id="bgm" src="assets/bgm.mp3" data-start="0" data-duration="41" data-volume="0.5"></audio>
+      <audio id="bgm" src="assets/bgm.mp3" data-start="0" data-duration="38" data-volume="0.55"></audio>
     </div>
 
     <script>
       var tl = gsap.timeline({ paused: true });
 
-      /* ===== PHOTOS: Start zoomed in (1.15), zoom out to original (1.0) ===== */
+      /* ===== 10 PHOTOS: Start zoomed in, zoom out to original ===== */
 
       /* Photo 1: 0-3s */
       tl.fromTo("#s1 img", { scale: 1.15 }, { scale: 1, duration: 3, ease: "none" }, 0);
@@ -310,8 +306,8 @@
       tl.to("#s7", { y: -1080, duration: 0.5, ease: "power3.inOut" }, 20.5);
       tl.fromTo("#s8", { y: 1080, opacity: 1 }, { y: 0, opacity: 1, duration: 0.5, ease: "power3.inOut" }, 20.5);
 
-      /* Photo 8: 21-24s */
-      tl.fromTo("#s8 img", { scale: 1.11 }, { scale: 1, duration: 3, ease: "none" }, 21);
+      /* Photo 8 (was 9): 21-24s */
+      tl.fromTo("#s8 img", { scale: 1.13 }, { scale: 1, duration: 3, ease: "none" }, 21);
 
       /* Transition 8→9: Blur crossfade */
       tl.to("#s8", { filter: "blur(10px)", scale: 1.03, opacity: 0, duration: 0.5, ease: "power2.inOut" }, 23.5);
@@ -319,92 +315,84 @@
         { filter: "blur(10px)", scale: 0.97, opacity: 0 },
         { filter: "blur(0px)", scale: 1, opacity: 1, duration: 0.5, ease: "power2.inOut" }, 23.6);
 
-      /* Photo 9: 24-27s */
-      tl.fromTo("#s9 img", { scale: 1.13 }, { scale: 1, duration: 3, ease: "none" }, 24);
+      /* Photo 9 (was 10): 24-27s */
+      tl.fromTo("#s9 img", { scale: 1.15 }, { scale: 1, duration: 3, ease: "none" }, 24);
 
       /* Transition 9→10: Push slide */
       tl.to("#s9", { x: -1920, duration: 0.5, ease: "power3.inOut" }, 26.5);
       tl.fromTo("#s10", { x: 1920, opacity: 1 }, { x: 0, opacity: 1, duration: 0.5, ease: "power3.inOut" }, 26.5);
 
-      /* Photo 10: 27-30s */
-      tl.fromTo("#s10 img", { scale: 1.15 }, { scale: 1, duration: 3, ease: "none" }, 27);
+      /* Photo 10 (was 11): 27-30s */
+      tl.fromTo("#s10 img", { scale: 1.14 }, { scale: 1, duration: 3, ease: "none" }, 27);
 
-      /* Transition 10→11: Focus pull */
-      tl.to("#s10", { filter: "blur(15px)", duration: 0.5, ease: "power1.in" }, 29.5);
-      tl.to("#s10", { opacity: 0, duration: 0.3, ease: "power2.in" }, 29.75);
-      tl.fromTo("#s11", { opacity: 0 }, { opacity: 1, duration: 0.3, ease: "power2.out" }, 29.75);
-
-      /* Photo 11: 30-33s */
-      tl.fromTo("#s11 img", { scale: 1.14 }, { scale: 1, duration: 3, ease: "none" }, 30);
-
-      /* ===== TRANSITION TO END SCREEN: Dramatic zoom through ===== */
-      tl.to("#s11", { scale: 2.5, opacity: 0, filter: "blur(8px)", duration: 0.5, ease: "power3.in" }, 32.5);
+      /* ===== TRANSITION TO END SCREEN at 29.5s ===== */
+      tl.to("#s10", { scale: 2.5, opacity: 0, filter: "blur(8px)", duration: 0.5, ease: "power3.in" }, 29.5);
       tl.fromTo("#s-end",
         { scale: 0.5, opacity: 0, filter: "blur(8px)" },
-        { scale: 1, opacity: 1, filter: "blur(0px)", duration: 0.5, ease: "power3.out" }, 32.7);
+        { scale: 1, opacity: 1, filter: "blur(0px)", duration: 0.5, ease: "power3.out" }, 29.7);
 
-      /* ===== END SCREEN: 33-41s — Epic title reveal ===== */
+      /* ===== END SCREEN: 30-38s ===== */
 
-      /* Phase 1: Warm glow fades in */
-      tl.fromTo("#end-glow", { opacity: 0 }, { opacity: 1, duration: 1.5, ease: "power2.out" }, 33);
-      tl.fromTo("#end-glow", { scale: 0.8 }, { scale: 1.2, duration: 6, ease: "sine.inOut" }, 33);
+      /* Warm glow fades in */
+      tl.fromTo("#end-glow", { opacity: 0 }, { opacity: 1, duration: 1.5, ease: "power2.out" }, 30);
+      tl.fromTo("#end-glow", { scale: 0.8 }, { scale: 1.2, duration: 6, ease: "sine.inOut" }, 30);
 
-      /* Phase 2: Characters fly in with stagger from below */
-      tl.fromTo("#c1",  { y: 120, opacity: 0, scale: 0.5 }, { y: 0, opacity: 1, scale: 1, duration: 0.6, ease: "back.out(2)" }, 33.3);
-      tl.fromTo("#c2",  { y: 120, opacity: 0, scale: 0.5 }, { y: 0, opacity: 1, scale: 1, duration: 0.6, ease: "back.out(2)" }, 33.38);
-      tl.fromTo("#c3",  { y: 120, opacity: 0, scale: 0.5 }, { y: 0, opacity: 1, scale: 1, duration: 0.6, ease: "back.out(2)" }, 33.46);
-      tl.fromTo("#c4",  { y: 120, opacity: 0, scale: 0.5 }, { y: 0, opacity: 1, scale: 1, duration: 0.6, ease: "back.out(2)" }, 33.54);
-      tl.fromTo("#c5",  { y: 120, opacity: 0, scale: 0.5 }, { y: 0, opacity: 1, scale: 1, duration: 0.6, ease: "back.out(2)" }, 33.62);
-      tl.fromTo("#c6",  { y: 120, opacity: 0, scale: 0.5 }, { y: 0, opacity: 1, scale: 1, duration: 0.6, ease: "back.out(2)" }, 33.70);
-      tl.fromTo("#c7",  { y: 120, opacity: 0, scale: 0.5 }, { y: 0, opacity: 1, scale: 1, duration: 0.6, ease: "back.out(2)" }, 33.78);
-      tl.fromTo("#c9",  { y: 120, opacity: 0, scale: 0.5 }, { y: 0, opacity: 1, scale: 1, duration: 0.6, ease: "back.out(2)" }, 33.96);
-      tl.fromTo("#c10", { y: 120, opacity: 0, scale: 0.5 }, { y: 0, opacity: 1, scale: 1, duration: 0.6, ease: "back.out(2)" }, 34.04);
-      tl.fromTo("#c11", { y: 120, opacity: 0, scale: 0.5 }, { y: 0, opacity: 1, scale: 1, duration: 0.6, ease: "back.out(2)" }, 34.12);
-      tl.fromTo("#c12", { y: 120, opacity: 0, scale: 0.5 }, { y: 0, opacity: 1, scale: 1, duration: 0.6, ease: "back.out(2)" }, 34.20);
+      /* Characters fly in with stagger — visual order: 2 0 2 6 [space] ם א נ ט א י ו */
+      tl.fromTo("#c12", { y: 120, opacity: 0, scale: 0.5 }, { y: 0, opacity: 1, scale: 1, duration: 0.6, ease: "back.out(2)" }, 30.3);
+      tl.fromTo("#c11", { y: 120, opacity: 0, scale: 0.5 }, { y: 0, opacity: 1, scale: 1, duration: 0.6, ease: "back.out(2)" }, 30.38);
+      tl.fromTo("#c10", { y: 120, opacity: 0, scale: 0.5 }, { y: 0, opacity: 1, scale: 1, duration: 0.6, ease: "back.out(2)" }, 30.46);
+      tl.fromTo("#c9",  { y: 120, opacity: 0, scale: 0.5 }, { y: 0, opacity: 1, scale: 1, duration: 0.6, ease: "back.out(2)" }, 30.54);
+      tl.fromTo("#c8",  { y: 120, opacity: 0, scale: 0.5 }, { y: 0, opacity: 1, scale: 1, duration: 0.6, ease: "back.out(2)" }, 30.62);
+      tl.fromTo("#c7",  { y: 120, opacity: 0, scale: 0.5 }, { y: 0, opacity: 1, scale: 1, duration: 0.6, ease: "back.out(2)" }, 30.70);
+      tl.fromTo("#c6",  { y: 120, opacity: 0, scale: 0.5 }, { y: 0, opacity: 1, scale: 1, duration: 0.6, ease: "back.out(2)" }, 30.78);
+      tl.fromTo("#c4",  { y: 120, opacity: 0, scale: 0.5 }, { y: 0, opacity: 1, scale: 1, duration: 0.6, ease: "back.out(2)" }, 30.96);
+      tl.fromTo("#c3",  { y: 120, opacity: 0, scale: 0.5 }, { y: 0, opacity: 1, scale: 1, duration: 0.6, ease: "back.out(2)" }, 31.04);
+      tl.fromTo("#c2",  { y: 120, opacity: 0, scale: 0.5 }, { y: 0, opacity: 1, scale: 1, duration: 0.6, ease: "back.out(2)" }, 31.12);
+      tl.fromTo("#c1",  { y: 120, opacity: 0, scale: 0.5 }, { y: 0, opacity: 1, scale: 1, duration: 0.6, ease: "back.out(2)" }, 31.20);
 
-      /* Phase 3: Decorative lines sweep in */
+      /* Decorative lines sweep in */
       tl.fromTo("#end-line-top",
         { scaleX: 0, opacity: 0 },
-        { scaleX: 1, opacity: 1, duration: 0.8, ease: "power3.out" }, 34.5);
+        { scaleX: 1, opacity: 1, duration: 0.8, ease: "power3.out" }, 31.5);
       tl.fromTo("#end-line-bottom",
         { scaleX: 0, opacity: 0 },
-        { scaleX: 1, opacity: 1, duration: 0.8, ease: "power3.out" }, 34.7);
+        { scaleX: 1, opacity: 1, duration: 0.8, ease: "power3.out" }, 31.7);
 
-      /* Phase 4: Subtitle fades in */
+      /* Subtitle fades in */
       tl.fromTo("#end-subtitle",
         { y: 30, opacity: 0, scale: 1.3 },
-        { y: 0, opacity: 1, scale: 1, duration: 1, ease: "power2.out" }, 34.8);
+        { y: 0, opacity: 1, scale: 1, duration: 1, ease: "power2.out" }, 31.8);
 
-      /* Phase 5: Shine sweep across the title */
+      /* Shine sweep across title */
       tl.fromTo("#end-shine",
         { x: -1920 },
-        { x: 1920, duration: 1.5, ease: "power2.inOut" }, 35.5);
+        { x: 1920, duration: 1.5, ease: "power2.inOut" }, 32.5);
 
-      /* Phase 6: Floating particles rise */
-      tl.fromTo("#p1",  { y: 0, opacity: 0 }, { y: -300, opacity: 0.8, duration: 4, ease: "none" }, 33.5);
-      tl.fromTo("#p2",  { y: 0, opacity: 0 }, { y: -250, opacity: 0.6, duration: 4.5, ease: "none" }, 33.3);
-      tl.fromTo("#p3",  { y: 0, opacity: 0 }, { y: -350, opacity: 0.7, duration: 5, ease: "none" }, 33.7);
-      tl.fromTo("#p4",  { y: 0, opacity: 0 }, { y: -280, opacity: 0.5, duration: 4.2, ease: "none" }, 33.9);
-      tl.fromTo("#p5",  { y: 0, opacity: 0 }, { y: -320, opacity: 0.8, duration: 4.8, ease: "none" }, 33.4);
-      tl.fromTo("#p6",  { y: 0, opacity: 0 }, { y: -250, opacity: 0.6, duration: 4, ease: "none" }, 34.0);
-      tl.fromTo("#p7",  { y: 0, opacity: 0 }, { y: -300, opacity: 0.7, duration: 4.3, ease: "none" }, 34.2);
-      tl.fromTo("#p8",  { y: 0, opacity: 0 }, { y: -280, opacity: 0.5, duration: 4.6, ease: "none" }, 33.6);
-      tl.fromTo("#p9",  { y: 0, opacity: 0 }, { y: -350, opacity: 0.8, duration: 5, ease: "none" }, 33.8);
-      tl.fromTo("#p10", { y: 0, opacity: 0 }, { y: -300, opacity: 0.6, duration: 4.5, ease: "none" }, 34.1);
-      tl.fromTo("#p11", { y: 0, opacity: 0 }, { y: -280, opacity: 0.7, duration: 4.2, ease: "none" }, 33.5);
-      tl.fromTo("#p12", { y: 0, opacity: 0 }, { y: -320, opacity: 0.5, duration: 4.8, ease: "none" }, 34.3);
+      /* Floating particles */
+      tl.fromTo("#p1",  { y: 0, opacity: 0 }, { y: -300, opacity: 0.8, duration: 4, ease: "none" }, 30.5);
+      tl.fromTo("#p2",  { y: 0, opacity: 0 }, { y: -250, opacity: 0.6, duration: 4.5, ease: "none" }, 30.3);
+      tl.fromTo("#p3",  { y: 0, opacity: 0 }, { y: -350, opacity: 0.7, duration: 5, ease: "none" }, 30.7);
+      tl.fromTo("#p4",  { y: 0, opacity: 0 }, { y: -280, opacity: 0.5, duration: 4.2, ease: "none" }, 30.9);
+      tl.fromTo("#p5",  { y: 0, opacity: 0 }, { y: -320, opacity: 0.8, duration: 4.8, ease: "none" }, 30.4);
+      tl.fromTo("#p6",  { y: 0, opacity: 0 }, { y: -250, opacity: 0.6, duration: 4, ease: "none" }, 31.0);
+      tl.fromTo("#p7",  { y: 0, opacity: 0 }, { y: -300, opacity: 0.7, duration: 4.3, ease: "none" }, 31.2);
+      tl.fromTo("#p8",  { y: 0, opacity: 0 }, { y: -280, opacity: 0.5, duration: 4.6, ease: "none" }, 30.6);
+      tl.fromTo("#p9",  { y: 0, opacity: 0 }, { y: -350, opacity: 0.8, duration: 5, ease: "none" }, 30.8);
+      tl.fromTo("#p10", { y: 0, opacity: 0 }, { y: -300, opacity: 0.6, duration: 4.5, ease: "none" }, 31.1);
+      tl.fromTo("#p11", { y: 0, opacity: 0 }, { y: -280, opacity: 0.7, duration: 4.2, ease: "none" }, 30.5);
+      tl.fromTo("#p12", { y: 0, opacity: 0 }, { y: -320, opacity: 0.5, duration: 4.8, ease: "none" }, 31.3);
 
-      /* Phase 7: Title gentle breathing */
-      tl.to("#end-title", { scale: 1.06, duration: 1.5, ease: "sine.inOut" }, 36);
-      tl.to("#end-title", { scale: 1, duration: 1.5, ease: "sine.inOut" }, 37.5);
+      /* Title breathing */
+      tl.to("#end-title", { scale: 1.06, duration: 1.5, ease: "sine.inOut" }, 33);
+      tl.to("#end-title", { scale: 1, duration: 1.5, ease: "sine.inOut" }, 34.5);
 
-      /* Phase 8: Final fade out */
-      tl.to("#end-glow", { opacity: 0, duration: 1.5, ease: "power2.in" }, 39.2);
-      tl.to("#end-line-top", { opacity: 0, scaleX: 0, duration: 1, ease: "power2.in" }, 39.2);
-      tl.to("#end-line-bottom", { opacity: 0, scaleX: 0, duration: 1, ease: "power2.in" }, 39.3);
-      tl.to("#end-subtitle", { opacity: 0, y: 20, duration: 1, ease: "power2.in" }, 39.3);
-      tl.to("#end-title", { opacity: 0, scale: 1.2, duration: 1.2, ease: "power2.in" }, 39.5);
-      tl.to("#s-end", { opacity: 0, duration: 0.5, ease: "power2.in" }, 40.5);
+      /* Final fade out */
+      tl.to("#end-glow", { opacity: 0, duration: 1.5, ease: "power2.in" }, 36.2);
+      tl.to("#end-line-top", { opacity: 0, scaleX: 0, duration: 1, ease: "power2.in" }, 36.2);
+      tl.to("#end-line-bottom", { opacity: 0, scaleX: 0, duration: 1, ease: "power2.in" }, 36.3);
+      tl.to("#end-subtitle", { opacity: 0, y: 20, duration: 1, ease: "power2.in" }, 36.3);
+      tl.to("#end-title", { opacity: 0, scale: 1.2, duration: 1.2, ease: "power2.in" }, 36.5);
+      tl.to("#s-end", { opacity: 0, duration: 0.5, ease: "power2.in" }, 37.5);
 
       window.__timelines["main"] = tl;
     </script>
