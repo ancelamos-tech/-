@@ -1,0 +1,276 @@
+<!doctype html>
+<html lang="he" data-resolution="landscape">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=1920, height=1080" />
+    <script src="assets/gsap.min.js"></script>
+    <style>
+      * {
+        margin: 0;
+        padding: 0;
+        box-sizing: border-box;
+      }
+      html, body {
+        margin: 0;
+        width: 1920px;
+        height: 1080px;
+        overflow: hidden;
+        background: #000;
+      }
+      body {
+        font-family: "Inter", sans-serif;
+      }
+      .scene {
+        position: absolute;
+        top: 0;
+        left: 0;
+        width: 1920px;
+        height: 1080px;
+        overflow: hidden;
+        background: #000;
+      }
+      .scene img {
+        width: 1920px;
+        height: 1080px;
+        object-fit: cover;
+        display: block;
+      }
+      #s1 { z-index: 1; }
+      #s2 { z-index: 2; opacity: 0; }
+      #s3 { z-index: 3; opacity: 0; }
+      #s4 { z-index: 4; opacity: 0; }
+      #s5 { z-index: 5; opacity: 0; }
+      #s6 { z-index: 6; opacity: 0; }
+      #s7 { z-index: 7; opacity: 0; }
+      #s8 { z-index: 8; opacity: 0; }
+      #s9 { z-index: 9; opacity: 0; }
+      #s10 { z-index: 10; opacity: 0; }
+      #s11 { z-index: 11; opacity: 0; }
+      #s-end { z-index: 12; opacity: 0; }
+
+      .end-text {
+        position: absolute;
+        top: 0;
+        left: 0;
+        width: 1920px;
+        height: 1080px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        z-index: 2;
+      }
+      .end-text h1 {
+        font-family: "Inter", sans-serif;
+        font-size: 140px;
+        font-weight: 900;
+        color: #fff;
+        text-shadow: 0 4px 40px rgba(0,0,0,0.7), 0 2px 10px rgba(0,0,0,0.5);
+        letter-spacing: 8px;
+        direction: rtl;
+      }
+      .end-bg {
+        position: absolute;
+        top: 0;
+        left: 0;
+        width: 1920px;
+        height: 1080px;
+        z-index: 1;
+      }
+      .end-bg img {
+        width: 1920px;
+        height: 1080px;
+        object-fit: cover;
+        display: block;
+        filter: brightness(0.5) blur(3px);
+      }
+    </style>
+  </head>
+  <body>
+    <div
+      id="root"
+      data-composition-id="main"
+      data-start="0"
+      data-duration="41"
+      data-width="1920"
+      data-height="1080"
+    >
+      <!-- Photo 1: Colorful canal buildings -->
+      <div id="s1" class="scene">
+        <img src="assets/photo-01.jpg" alt="" />
+      </div>
+
+      <!-- Photo 2: Boy in heart topiary -->
+      <div id="s2" class="scene">
+        <img src="assets/photo-02.jpg" alt="" />
+      </div>
+
+      <!-- Photo 3: VinWonders amusement park -->
+      <div id="s3" class="scene">
+        <img src="assets/photo-03.jpg" alt="" />
+      </div>
+
+      <!-- Photo 4: Family hiking mountains -->
+      <div id="s4" class="scene">
+        <img src="assets/photo-04.jpg" alt="" />
+      </div>
+
+      <!-- Photo 5: Rice terraces panorama -->
+      <div id="s5" class="scene">
+        <img src="assets/photo-05.jpg" alt="" />
+      </div>
+
+      <!-- Photo 6: Family group photo -->
+      <div id="s6" class="scene">
+        <img src="assets/photo-06.jpg" alt="" />
+      </div>
+
+      <!-- Photo 7: Mountain group photo -->
+      <div id="s7" class="scene">
+        <img src="assets/photo-07.jpg" alt="" />
+      </div>
+
+      <!-- Photo 8: Spa / foot massage -->
+      <div id="s8" class="scene">
+        <img src="assets/photo-08.jpg" alt="" />
+      </div>
+
+      <!-- Photo 9: Airport group -->
+      <div id="s9" class="scene">
+        <img src="assets/photo-09.jpg" alt="" />
+      </div>
+
+      <!-- Photo 10: Street group with guide -->
+      <div id="s10" class="scene">
+        <img src="assets/photo-10.jpg" alt="" />
+      </div>
+
+      <!-- Photo 11: Mountain viewpoint flags -->
+      <div id="s11" class="scene">
+        <img src="assets/photo-11.jpg" alt="" />
+      </div>
+
+      <!-- End screen -->
+      <div id="s-end" class="scene">
+        <div class="end-bg">
+          <img src="assets/photo-end.jpg" alt="" />
+        </div>
+        <div class="end-text">
+          <h1 id="end-title">ויאטנאם 2026</h1>
+        </div>
+      </div>
+    </div>
+
+    <script>
+      var tl = gsap.timeline({ paused: true });
+
+      /* Ken Burns subtle zoom on each photo while displayed */
+      /* Photo 1: 0-3s */
+      tl.fromTo("#s1 img", { scale: 1 }, { scale: 1.08, duration: 3, ease: "none" }, 0);
+
+      /* Transition 1→2 at 2.5s: Blur crossfade */
+      tl.to("#s1", { filter: "blur(10px)", scale: 1.03, opacity: 0, duration: 0.5, ease: "power2.inOut" }, 2.5);
+      tl.fromTo("#s2",
+        { filter: "blur(10px)", scale: 0.97, opacity: 0 },
+        { filter: "blur(0px)", scale: 1, opacity: 1, duration: 0.5, ease: "power2.inOut" }, 2.6);
+
+      /* Photo 2: 3-6s */
+      tl.fromTo("#s2 img", { scale: 1 }, { scale: 1.06, duration: 3, ease: "none" }, 3);
+
+      /* Transition 2→3 at 5.5s: Zoom through */
+      tl.to("#s2", { scale: 2.5, opacity: 0, filter: "blur(8px)", duration: 0.4, ease: "power3.in" }, 5.5);
+      tl.fromTo("#s3",
+        { scale: 0.5, opacity: 0, filter: "blur(8px)" },
+        { scale: 1, opacity: 1, filter: "blur(0px)", duration: 0.4, ease: "power3.out" }, 5.65);
+
+      /* Photo 3: 6-9s */
+      tl.fromTo("#s3 img", { scale: 1 }, { scale: 1.07, duration: 3, ease: "none" }, 6);
+
+      /* Transition 3→4 at 8.5s: Push slide */
+      tl.to("#s3", { x: -1920, duration: 0.5, ease: "power3.inOut" }, 8.5);
+      tl.fromTo("#s4", { x: 1920, opacity: 1 }, { x: 0, opacity: 1, duration: 0.5, ease: "power3.inOut" }, 8.5);
+
+      /* Photo 4: 9-12s */
+      tl.fromTo("#s4 img", { scale: 1 }, { scale: 1.08, duration: 3, ease: "none" }, 9);
+
+      /* Transition 4→5 at 11.5s: Focus pull */
+      tl.to("#s4", { filter: "blur(15px)", duration: 0.5, ease: "power1.in" }, 11.5);
+      tl.to("#s4", { opacity: 0, duration: 0.3, ease: "power2.in" }, 11.75);
+      tl.fromTo("#s5", { opacity: 0 }, { opacity: 1, duration: 0.3, ease: "power2.out" }, 11.75);
+
+      /* Photo 5: 12-15s */
+      tl.fromTo("#s5 img", { scale: 1.05 }, { scale: 1, duration: 3, ease: "none" }, 12);
+
+      /* Transition 5→6 at 14.5s: Blur crossfade */
+      tl.to("#s5", { filter: "blur(10px)", scale: 1.03, opacity: 0, duration: 0.5, ease: "power2.inOut" }, 14.5);
+      tl.fromTo("#s6",
+        { filter: "blur(10px)", scale: 0.97, opacity: 0 },
+        { filter: "blur(0px)", scale: 1, opacity: 1, duration: 0.5, ease: "power2.inOut" }, 14.6);
+
+      /* Photo 6: 15-18s */
+      tl.fromTo("#s6 img", { scale: 1 }, { scale: 1.06, duration: 3, ease: "none" }, 15);
+
+      /* Transition 6→7 at 17.5s: Zoom through */
+      tl.to("#s6", { scale: 2.5, opacity: 0, filter: "blur(8px)", duration: 0.4, ease: "power3.in" }, 17.5);
+      tl.fromTo("#s7",
+        { scale: 0.5, opacity: 0, filter: "blur(8px)" },
+        { scale: 1, opacity: 1, filter: "blur(0px)", duration: 0.4, ease: "power3.out" }, 17.65);
+
+      /* Photo 7: 18-21s */
+      tl.fromTo("#s7 img", { scale: 1 }, { scale: 1.07, duration: 3, ease: "none" }, 18);
+
+      /* Transition 7→8 at 20.5s: Vertical push */
+      tl.to("#s7", { y: -1080, duration: 0.5, ease: "power3.inOut" }, 20.5);
+      tl.fromTo("#s8", { y: 1080, opacity: 1 }, { y: 0, opacity: 1, duration: 0.5, ease: "power3.inOut" }, 20.5);
+
+      /* Photo 8: 21-24s */
+      tl.fromTo("#s8 img", { scale: 1 }, { scale: 1.05, duration: 3, ease: "none" }, 21);
+
+      /* Transition 8→9 at 23.5s: Blur crossfade */
+      tl.to("#s8", { filter: "blur(10px)", scale: 1.03, opacity: 0, duration: 0.5, ease: "power2.inOut" }, 23.5);
+      tl.fromTo("#s9",
+        { filter: "blur(10px)", scale: 0.97, opacity: 0 },
+        { filter: "blur(0px)", scale: 1, opacity: 1, duration: 0.5, ease: "power2.inOut" }, 23.6);
+
+      /* Photo 9: 24-27s */
+      tl.fromTo("#s9 img", { scale: 1 }, { scale: 1.06, duration: 3, ease: "none" }, 24);
+
+      /* Transition 9→10 at 26.5s: Push slide */
+      tl.to("#s9", { x: -1920, duration: 0.5, ease: "power3.inOut" }, 26.5);
+      tl.fromTo("#s10", { x: 1920, opacity: 1 }, { x: 0, opacity: 1, duration: 0.5, ease: "power3.inOut" }, 26.5);
+
+      /* Photo 10: 27-30s */
+      tl.fromTo("#s10 img", { scale: 1 }, { scale: 1.08, duration: 3, ease: "none" }, 27);
+
+      /* Transition 10→11 at 29.5s: Focus pull */
+      tl.to("#s10", { filter: "blur(15px)", duration: 0.5, ease: "power1.in" }, 29.5);
+      tl.to("#s10", { opacity: 0, duration: 0.3, ease: "power2.in" }, 29.75);
+      tl.fromTo("#s11", { opacity: 0 }, { opacity: 1, duration: 0.3, ease: "power2.out" }, 29.75);
+
+      /* Photo 11: 30-33s */
+      tl.fromTo("#s11 img", { scale: 1 }, { scale: 1.07, duration: 3, ease: "none" }, 30);
+
+      /* Transition 11→End at 32.5s: Zoom through (dramatic) */
+      tl.to("#s11", { scale: 2.5, opacity: 0, filter: "blur(8px)", duration: 0.5, ease: "power3.in" }, 32.5);
+      tl.fromTo("#s-end",
+        { scale: 0.5, opacity: 0, filter: "blur(8px)" },
+        { scale: 1, opacity: 1, filter: "blur(0px)", duration: 0.5, ease: "power3.out" }, 32.7);
+
+      /* End screen: 33-41s — title zooms in */
+      tl.fromTo("#end-title",
+        { scale: 0.3, opacity: 0 },
+        { scale: 1, opacity: 1, duration: 1.2, ease: "power3.out" }, 33.2);
+      tl.fromTo("#end-title",
+        { rotation: -5 },
+        { rotation: 0, duration: 1.2, ease: "power3.out" }, 33.2);
+
+      /* Subtle pulse on title */
+      tl.to("#end-title", { scale: 1.05, duration: 2, ease: "sine.inOut" }, 35);
+      tl.to("#end-title", { scale: 1, duration: 2, ease: "sine.inOut" }, 37);
+
+      /* Final fade out */
+      tl.to("#s-end", { opacity: 0, duration: 1.5, ease: "power2.inOut" }, 39.5);
+
+      window.__timelines["main"] = tl;
+    </script>
+  </body>
+</html>
